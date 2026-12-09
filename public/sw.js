@@ -1,5 +1,5 @@
-const CACHE = "sahoulat-v2";
-const PRECACHE = ["/offline.html", "/icons/icon.svg"];
+const CACHE = "sahoulat-v3";
+const PRECACHE = ["/icons/icon.svg"];
 
 self.addEventListener("install", (event) => {
     event.waitUntil(
@@ -31,13 +31,9 @@ self.addEventListener("fetch", (event) => {
     // Only handle GET; never touch POST/auth so sessions stay intact.
     if (req.method !== "GET") return;
 
-    // Network-first for page navigations, with an offline fallback.
-    if (req.mode === "navigate") {
-        event.respondWith(
-            fetch(req).catch(() => caches.match("/offline.html")),
-        );
-        return;
-    }
+    // Page navigations are left to the browser so the site always loads
+    // directly from the network — no offline fallback page.
+    if (req.mode === "navigate") return;
 
     // Vite build assets are content-hashed (immutable per URL) — safe to
     // cache-first and reuse across sessions without ever going stale.
