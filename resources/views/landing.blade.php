@@ -340,7 +340,7 @@
             'desc' => __('messages.landing.milestone_bid_desc'),
             'cta_label' => __('messages.landing.flow_bid_cta'),
             'cta_href' => auth()->check() && auth()->user()->isConsumer() ? route('consumer.jobs.create') : route('login', ['redirect' => route('consumer.jobs.create')]),
-            'image' => 'Job.jpeg', 'ratio' => '1536/1024',
+            'image' => 'Job.png', 'ratio' => '1536/1024',
         ],
         [
             'eyebrow' => __('messages.landing.flow_direct_title'),
@@ -348,7 +348,7 @@
             'desc' => __('messages.landing.milestone_direct_desc'),
             'cta_label' => __('messages.landing.flow_direct_cta'),
             'cta_href' => route('services.index'),
-            'image' => 'Booking.jpeg', 'ratio' => '1535/901',
+            'image' => 'Booking.png', 'ratio' => '1535/901',
         ],
         [
             'eyebrow' => __('messages.landing.flow_contract_title'),
@@ -364,7 +364,7 @@
             'desc' => __('messages.landing.milestone_sos_desc'),
             'cta_label' => __('messages.landing.flow_sos_cta'),
             'cta_href' => auth()->check() && auth()->user()->isConsumer() ? route('consumer.emergencies.create') : route('login', ['redirect' => route('consumer.emergencies.create')]),
-            'image' => 'Emergency.jpeg', 'ratio' => '1448/1086',
+            'image' => 'Emergency.png', 'ratio' => '1448/1086',
         ],
     ];
 @endphp
@@ -487,7 +487,7 @@
     </div>
 
     <div class="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
-        <img src="/images/HeroBanner.jpeg?v={{ filemtime(public_path('images/HeroBanner.jpeg')) }}" alt="Sahoulat professionals at work" class="w-full rounded-2xl object-cover shadow-sm" loading="lazy">
+        <img src="/images/HeroBanner.png?v={{ filemtime(public_path('images/HeroBanner.png')) }}" alt="Sahoulat professionals at work" class="w-full rounded-2xl object-cover shadow-sm" loading="lazy">
     </div>
 </section>
 
