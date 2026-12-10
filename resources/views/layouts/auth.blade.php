@@ -33,7 +33,7 @@
       <div class="hidden h-full items-center justify-center lg:flex dark:bg-slate-900">
     <div class="relative h-full w-full">
         <template x-for="src in ['CustomerBanner', 'ProviderBanner', 'JobSeekerBanner']" :key="src">
-            <img :src="'/images/' + src + '.jpeg'"
+            <img :src="'/images/' + src + '.jpeg?v={{ max(array_map(fn ($n) => filemtime(public_path("images/$n.jpeg")), ['CustomerBanner', 'ProviderBanner', 'JobSeekerBanner'])) }}'"
                  x-show="({ consumer: 'CustomerBanner', provider: 'ProviderBanner', job_seeker: 'JobSeekerBanner' })[role] === src"
                  x-transition.opacity.duration.500ms
                  class="absolute left-1/2 top-1/2 max-h-[70%] max-w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-2xl object-contain"
